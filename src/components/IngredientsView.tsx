@@ -13,6 +13,7 @@ import {
 import { IngredientItem } from '../types';
 import ingredientsHero from '/ingredients-hero.jpg';
 import { useSettings } from '../contexts/SettingsContext';
+import { downloadCsv } from '../utils/csv';
 
 interface IngredientsViewProps {
   ingredients: IngredientItem[];
@@ -43,18 +44,20 @@ export const IngredientsView: React.FC<IngredientsViewProps> = ({
   const totalValue = ingredients.reduce((sum, item) => sum + item.totalCost, 0);
 
   const handleExportCSV = () => {
-    const header = "Ingredient Name,Category,Unit,Purchase Qty,Total Cost,Unit Cost,Status,Supplier\n";
-    const rows = ingredients.map(i => 
-      `"${i.name}","${i.category}","${i.unit}",${i.purchaseQty},${i.totalCost},${i.unitCost},"${i.status}","${i.supplier || ''}"`
-    ).join("\n");
-
-    const encodedUri = encodeURI("data:text/csv;charset=utf-8," + header + rows);
-    const link = document.createElement("a");
-    link.setAttribute("href", encodedUri);
-    link.setAttribute("download", "Scoop_Ledger_Ingredient_Ledger.csv");
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    downloadCsv(
+      'Scoop_Ledger_Ingredient_Ledger.csv',
+      ['Ingredient Name', 'Category', 'Unit', 'Purchase Qty', 'Total Cost', 'Unit Cost', 'Status', 'Supplier'],
+      ingredients.map((i) => [
+        i.name,
+        i.category,
+        i.unit,
+        i.purchaseQty,
+        i.totalCost,
+        i.unitCost,
+        i.status,
+        i.supplier || '',
+      ])
+    );
   };
 
   return (

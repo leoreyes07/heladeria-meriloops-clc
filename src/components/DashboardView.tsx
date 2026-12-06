@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { IngredientItem } from '../types';
 import { useSettings } from '../contexts/SettingsContext';
+import { downloadCsv } from '../utils/csv';
 
 interface DashboardViewProps {
   ingredients: IngredientItem[];
@@ -43,20 +44,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   ];
 
   const handleExportDashboardReport = () => {
-    const csvContent = "data:text/csv;charset=utf-8," 
-      + `Metric,Value,Note\n`
-      + `${t('dashboard.totalCost')},${formatCurrency(12450.80)},+4.2% YoY\n`
-      + `${t('dashboard.profitMargin')},64.2%,${t('dashboard.healthy')}\n`
-      + `${t('dashboard.topSelling')},Sea Salt Caramel,${formatCurrency(5.20)} margin/scoop\n`
-      + `Total Active SKUs,${ingredients.length},Active Inventory\n`;
-    
-    const encodedUri = encodeURI(csvContent);
-    const link = document.createElement("a");
-    link.setAttribute("href", encodedUri);
-    link.setAttribute("download", "Scoop_Ledger_Dashboard_Report.csv");
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    downloadCsv(
+      'Scoop_Ledger_Dashboard_Report.csv',
+      ['Metric', 'Value', 'Note'],
+      [
+        [t('dashboard.totalCost'), formatCurrency(12450.80), '+4.2% YoY'],
+        [t('dashboard.profitMargin'), '64.2%', t('dashboard.healthy')],
+        [t('dashboard.topSelling'), 'Sea Salt Caramel', `${formatCurrency(5.20)} margin/scoop`],
+        ['Total Active SKUs', ingredients.length, 'Active Inventory'],
+      ]
+    );
   };
 
   return (

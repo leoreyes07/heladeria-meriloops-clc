@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { FlavorProfitability, AIAdvisoryAlert } from '../types';
 import { useSettings } from '../contexts/SettingsContext';
+import { downloadCsv } from '../utils/csv';
 
 interface ReportsViewProps {
   flavors: FlavorProfitability[];
@@ -46,18 +47,19 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
   });
 
   const handleExportCSV = () => {
-    const header = "Flavor Name,Type,Sync Status,Total Cost,Selling Price,Net Profit,Margin Health %\n";
-    const rows = flavors.map(f => 
-      `"${f.name}","${f.type}","${f.syncStatus}",${f.totalCost},${f.sellingPrice},${f.netProfit},${f.marginHealthPercent}`
-    ).join("\n");
-
-    const encodedUri = encodeURI("data:text/csv;charset=utf-8," + header + rows);
-    const link = document.createElement("a");
-    link.setAttribute("href", encodedUri);
-    link.setAttribute("download", "Scoop_Ledger_Flavor_Profitability_Matrix.csv");
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    downloadCsv(
+      'Scoop_Ledger_Flavor_Profitability_Matrix.csv',
+      ['Flavor Name', 'Type', 'Sync Status', 'Total Cost', 'Selling Price', 'Net Profit', 'Margin Health %'],
+      flavors.map((f) => [
+        f.name,
+        f.type,
+        f.syncStatus,
+        f.totalCost,
+        f.sellingPrice,
+        f.netProfit,
+        f.marginHealthPercent,
+      ])
+    );
   };
 
   const pendingSyncCount = flavors.filter(f => f.syncStatus === 'Local').length;
