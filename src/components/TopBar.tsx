@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search, Bell, CheckCircle2, RefreshCw, Menu } from 'lucide-react';
+import { Search, Bell, Smartphone, Menu } from 'lucide-react';
 import avatarAdmin from '/avatar-admin.svg';
 import { NavigationTab, SubTab } from '../types';
 import { useSettings } from '../contexts/SettingsContext';
@@ -11,8 +11,6 @@ interface TopBarProps {
   searchQuery: string;
   setSearchQuery: (q: string) => void;
   onSyncData: () => void;
-  isSyncing: boolean;
-  pendingSyncCount: number;
   onMenuToggle: () => void;
 }
 
@@ -23,8 +21,6 @@ export const TopBar: React.FC<TopBarProps> = ({
   searchQuery,
   setSearchQuery,
   onSyncData,
-  isSyncing,
-  pendingSyncCount,
   onMenuToggle,
 }) => {
   const [showNotifications, setShowNotifications] = useState(false);
@@ -116,18 +112,15 @@ export const TopBar: React.FC<TopBarProps> = ({
           )}
         </div>
 
-        {/* Sync Data Button */}
+        {/* Local-Only Demo Status Button */}
         <button
+          type="button"
           onClick={onSyncData}
-          disabled={isSyncing}
           className="topbar-sync-btn"
+          title={t('topbar.localOnlyNotice')}
         >
-          {isSyncing ? (
-            <RefreshCw className="topbar-sync-icon spinning" />
-          ) : (
-            <CheckCircle2 className="topbar-sync-icon" />
-          )}
-          <span>{isSyncing ? t('topbar.syncing') : pendingSyncCount > 0 ? t('topbar.syncPending').replace('{count}', pendingSyncCount.toString()) : t('reports.syncNow')}</span>
+          <Smartphone className="topbar-sync-icon" />
+          <span>{t('topbar.localDemoBadge')}</span>
         </button>
 
         {/* Profile Avatar */}

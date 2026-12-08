@@ -23,6 +23,8 @@ export const translations = {
       cloudSynced: 'Cloud Database Synchronized!',
       notifications: 'Notifications',
       noAlerts: 'No critical alerts at this time.',
+      localDemoBadge: 'Local Mode (Demo)',
+      localOnlyNotice: 'Local demo mode: data is stored only in this browser. Cloud sync (Supabase) is not configured yet.',
     },
     dashboard: {
       title: 'Dashboard Overview',
@@ -116,7 +118,11 @@ export const translations = {
       applyOptimization: 'Apply Optimization',
       marginDistribution: 'MARGIN DISTRIBUTION (TOP FLAVORS)',
       databaseSync: 'DATABASE SYNC',
-      syncNow: 'Sync Now'
+      syncNow: 'Sync Now',
+      localStorageBadge: 'Local Storage',
+      localStorageTitle: 'LOCAL STORAGE (DEMO)',
+      localStorageDesc: 'Changes are saved locally in this browser. Cloud sync with Supabase is not configured in this demo.',
+      cloudSyncUnavailable: 'Cloud Sync Not Configured',
     },
     modals: {
       addIngredient: 'Add New Ingredient',
@@ -170,6 +176,8 @@ export const translations = {
       cloudSynced: '¡Base de datos en la nube sincronizada!',
       notifications: 'Notificaciones',
       noAlerts: 'No hay alertas críticas por ahora.',
+      localDemoBadge: 'Modo Local (Demo)',
+      localOnlyNotice: 'Modo demo local: los datos se guardan solo en este navegador. La sincronización en la nube (Supabase) aún no está configurada.',
     },
     dashboard: {
       title: 'Resumen del Panel',
@@ -263,7 +271,11 @@ export const translations = {
       applyOptimization: 'Aplicar Optimización',
       marginDistribution: 'DISTRIBUCIÓN DE MÁRGENES (TOP)',
       databaseSync: 'SINCRONIZACIÓN DE BASE DE DATOS',
-      syncNow: 'Sincronizar Ahora'
+      syncNow: 'Sincronizar Ahora',
+      localStorageBadge: 'Almacenamiento Local',
+      localStorageTitle: 'ALMACENAMIENTO LOCAL (DEMO)',
+      localStorageDesc: 'Los cambios se guardan localmente en este navegador. La sincronización con Supabase no está configurada en esta demo.',
+      cloudSyncUnavailable: 'Sync en la Nube No Configurada',
     },
     modals: {
       addIngredient: 'Agregar Nuevo Ingrediente',

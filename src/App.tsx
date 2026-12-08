@@ -48,8 +48,7 @@ export default function App() {
   const [advisory, setAdvisory] = useLocalStorage<AIAdvisoryAlert>('meriloops_advisory', INITIAL_ADVISORY, isAdvisoryAlertValidator);
   const [orders, setOrders] = useLocalStorage<OrderItem[]>('meriloops_orders', INITIAL_ORDERS, isArrayValidator);
 
-  // Sync & UI States
-  const [isSyncing, setIsSyncing] = useState(false);
+  // UI States
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   // Modals
@@ -95,16 +94,9 @@ export default function App() {
     showToast(`Recipe saved: "${newRecipe.name}"`);
   };
 
-  // Sync with Cloud / Supabase
+  // Local-only demo notice (no cloud backend configured yet)
   const handleSyncData = () => {
-    setIsSyncing(true);
-    setTimeout(() => {
-      setIsSyncing(false);
-      setFlavors((prev) =>
-        prev.map((f) => ({ ...f, syncStatus: 'Supabase' as const }))
-      );
-      showToast('Cloud Database Synchronized! All flavor economics pushed.');
-    }, 1200);
+    showToast(t('topbar.localOnlyNotice'));
   };
 
   // Advisory update
@@ -117,7 +109,7 @@ export default function App() {
               totalCost: 2.95,
               netProfit: 2.55,
               marginHealthPercent: 46,
-              syncStatus: 'Supabase' as const,
+              syncStatus: 'Local' as const,
             }
           : f
       )
@@ -144,8 +136,6 @@ export default function App() {
     showToast(`Order status updated to "${status}".`);
   };
 
-  const pendingSyncCount = flavors.filter((f) => f.syncStatus === 'Local').length;
-
   return (
     <div className="app-container">
       {/* Sidebar Navigation */}
@@ -170,8 +160,6 @@ export default function App() {
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}
           onSyncData={handleSyncData}
-          isSyncing={isSyncing}
-          pendingSyncCount={pendingSyncCount}
           onMenuToggle={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         />
 

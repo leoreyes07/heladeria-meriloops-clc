@@ -62,8 +62,6 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
     );
   };
 
-  const pendingSyncCount = flavors.filter(f => f.syncStatus === 'Local').length;
-
   return (
     <div className="view-container">
       {/* Summary Bento Grid */}
@@ -125,7 +123,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
               <span className="highlight-card-badge">
                 82% Profit
               </span>
-              <span className="highlight-card-subbadge">Supabase Synced</span>
+              <span className="highlight-card-subbadge">{t('reports.localStorageBadge')}</span>
             </div>
           </div>
           <Gift className="highlight-card-icon-bg" />
@@ -332,28 +330,28 @@ export const ReportsView: React.FC<ReportsViewProps> = ({
           </div>
         )}
 
-        {/* Supabase Sync Action Card */}
+        {/* Local-Only Storage Info Card */}
         <div className="sync-card">
           <div className="sync-icon-wrapper mb-2 mt-2">
-            <CloudUpload className="icon-lg" />
+            <Smartphone className="icon-lg" />
           </div>
           <div>
             <h3 className="sync-title mb-2">
-              {t('reports.databaseSync')}
+              {t('reports.localStorageTitle')}
             </h3>
             <p className="sync-desc mb-6">
-              {pendingSyncCount > 0 
-                ? `${pendingSyncCount} flavors have local changes that haven't been pushed to the main database.`
-                : 'All flavor profitability models are fully synchronized with Cloud database.'}
+              {t('reports.localStorageDesc')}
             </p>
           </div>
           <button
+            type="button"
             onClick={onSyncData}
-            disabled={pendingSyncCount === 0}
-            className={`action-btn-primary full-width ${pendingSyncCount === 0 ? 'disabled' : ''}`}
+            disabled
+            className="action-btn-primary full-width disabled"
+            title={t('topbar.localOnlyNotice')}
           >
             <CloudUpload className="icon-sm" />
-            <span>{pendingSyncCount > 0 ? `Sync ${pendingSyncCount} Pending Changes` : 'All Synced'}</span>
+            <span>{t('reports.cloudSyncUnavailable')}</span>
           </button>
         </div>
       </div>
