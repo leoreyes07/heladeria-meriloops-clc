@@ -11,7 +11,7 @@ import { AddIngredientModal } from './components/AddIngredientModal';
 import { RecipeLabelModal } from './components/RecipeLabelModal';
 import { OrdersModal } from './components/OrdersModal';
 import { SettingsModal } from './components/SettingsModal';
-import { isArrayValidator } from './utils/validators';
+import { isArrayValidator, isAdvisoryAlertValidator } from './utils/validators';
 
 import { 
   INITIAL_INGREDIENTS, 
@@ -45,7 +45,7 @@ export default function App() {
   const [ingredients, setIngredients] = useLocalStorage<IngredientItem[]>('meriloops_ingredients', INITIAL_INGREDIENTS, isArrayValidator);
   const [recipes, setRecipes] = useLocalStorage<RecipeItem[]>('meriloops_recipes', INITIAL_RECIPES, isArrayValidator);
   const [flavors, setFlavors] = useLocalStorage<FlavorProfitability[]>('meriloops_flavors', INITIAL_FLAVORS, isArrayValidator);
-  const [advisory, setAdvisory] = useLocalStorage<AIAdvisoryAlert>('meriloops_advisory', INITIAL_ADVISORY, isArrayValidator);
+  const [advisory, setAdvisory] = useLocalStorage<AIAdvisoryAlert>('meriloops_advisory', INITIAL_ADVISORY, isAdvisoryAlertValidator);
   const [orders, setOrders] = useLocalStorage<OrderItem[]>('meriloops_orders', INITIAL_ORDERS, isArrayValidator);
 
   // Sync & UI States
