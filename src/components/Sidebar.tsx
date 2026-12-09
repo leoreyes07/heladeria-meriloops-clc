@@ -45,7 +45,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <div className="sidebar-brand-header">
         <div className="sidebar-brand-logo-container">
           <div className="sidebar-brand-logo">
-            <img src="/logo.png" alt="Meriloops Logo" className="sidebar-brand-img" />
+            <img src="/logo.jpg" alt="Meriloops Logo" className="sidebar-brand-img" />
           </div>
           <div>
             <h1 className="sidebar-brand-title">

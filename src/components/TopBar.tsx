@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Search, Bell, Smartphone, Menu } from 'lucide-react';
-import avatarAdmin from '/avatar-admin.svg';
 import { NavigationTab, SubTab } from '../types';
 import { useSettings } from '../contexts/SettingsContext';
 
@@ -128,7 +127,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           className="topbar-avatar"
         >
           <img
-            src={avatarAdmin}
+            src="/avatar-admin.jpg"
             alt="Operational Manager"
           />
         </div>
